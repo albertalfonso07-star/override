@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OVERRIDE | Agent supervision command center</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237cff35%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M13%203H8L3%208v8l3%203%22/%3E%3Cpath%20d%3D%22M11%2021h5l5-5V8l-3-3%22/%3E%3Cpath%20d%3D%22M12%208.5l3.5%203.5-3.5%203.5L8.5%2012z%22%20fill%3D%22%237cff35%22%20stroke%3D%22none%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A local command center for supervising autonomous AI agents that handle fictional money. Visitors inspect agents and decisions, watch risk alerts, suspend agents and run stress scenarios. Dark cybersecurity-style dashboard. No real wallets or funds.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--bg:#050605;--p:#0d0f0d;--p2:#141714;--l:#1f241f;--t:#f5f7f5;--m:#8f968f;--r:#f0555a;--g:#7cff35;--a:#e2a53b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.55 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;height:54px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--l)}header b{letter-spacing:.16em}#status{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:12px}
+#nav{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));bottom:0;left:0;width:224px;padding:8px 10px;border-right:1px solid var(--l);background:var(--bg);overflow:auto;z-index:6}
+#nav p{margin:16px 10px 4px;color:var(--m);font-size:12px}#nav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;color:var(--m);text-decoration:none}#nav a:hover,#nav a.on{background:var(--p2);color:var(--t)}#nav svg{width:16px;flex:none}
+main{margin-left:224px;padding:32px 24px;max-width:1340px}body.mini #nav{width:56px}body.mini #nav span,body.mini #nav p{display:none}body.mini main{margin-left:56px}
+h1{font-size:28px;letter-spacing:-.025em;line-height:1.2;margin:0}h2{font-size:16px;margin:28px 0 10px}h3{font-size:14px;margin:0 0 4px}.sub,.m{color:var(--m)}.sub{margin:4px 0 20px}.r{color:var(--r)}.g{color:var(--g)}.a{color:var(--a)}
+button,.btn,input,select{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:8px;min-height:36px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s}button:hover,.btn:hover{border-color:var(--m)}button:active{transform:scale(.98)}:focus-visible{outline:2px solid var(--t);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--t);color:var(--bg);font-weight:600}.danger{background:var(--r);border-color:var(--r);color:#14090a;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.two{display:grid;gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px;min-width:0}.num{font-size:28px;font-weight:600;letter-spacing:-.02em}.box small{color:var(--m);display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.item{padding:12px 0;border-bottom:1px solid var(--l);overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border:1px solid var(--l);border-radius:99px;text-transform:capitalize;background:var(--p2)}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-weight:500;color:var(--m);font-size:12px}th,td{padding:10px;border-bottom:1px solid var(--l)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:10px 0 0}dt{color:var(--m)}dd{margin:0}
+.bar{height:6px;background:var(--p2);border-radius:9px;margin:4px 0 12px}.bar i{display:block;height:100%;border-radius:9px;background:currentColor;transition:width .4s}
+svg{width:100%;height:auto;display:block}.flow{stroke-dasharray:3 9;animation:f 2.4s linear infinite}@keyframes f{to{stroke-dashoffset:-24}}
+.fade{animation:in .2s}@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:4vh 0 6vh}.hero h1{font-size:clamp(38px,5vw,66px);margin:12px 0 20px}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--p2);border:1px solid var(--l);border-radius:8px;padding:10px 16px;display:none}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:12px;max-width:420px;padding:22px;animation:in .15s}dialog::backdrop{background:#000b}
+#menu{display:none}
+@media(max-width:1000px){.two,.hero{grid-template-columns:1fr}}
+@media(max-width:760px){#menu{display:inline-flex}#nav,body.mini #nav{width:250px;transform:translateX(-101%);visibility:hidden;transition:.2s}body.open #nav{transform:none;visibility:visible}body.mini #nav span,body.mini #nav p{display:revert}main,body.mini main{margin:0;padding:20px 14px}#collapse,.wide{display:none}
+thead{display:none}tr{display:block;border-bottom:1px solid var(--l);padding:8px 0}td{display:flex;justify-content:space-between;border:0;padding:3px 0}td:before{content:attr(data-l);color:var(--m)}button,.btn,input,select{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.land #collapse{display:none}@media(min-width:761px){body.land #nav{display:none}body.land main{margin:0 auto;max-width:1180px}}
+.hero{min-height:calc(100vh - 140px);padding:0 0 32px}.hero h1{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.04em;line-height:1.05}.hero .btn,.hero button{min-height:46px;padding:10px 20px}
+ul.v{list-style:none;padding:0;margin:0 0 24px}ul.v li:before{content:"✓";color:var(--g);margin-right:10px}
+section.s{padding:56px 0;border-top:1px solid var(--l)}section.s>h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;margin:0 0 8px;line-height:1.15}
+.three{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}.three svg{width:28px;height:28px;margin-bottom:12px}
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0;opacity:.25;transition:opacity .3s}.steps li.on{opacity:1}.steps li:before{content:counter(s);width:24px;height:24px;border:1px solid var(--l);border-radius:50%;display:grid;place-items:center;flex:none}
+.flowrow{display:grid;grid-template-columns:1fr auto 110px auto 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--l)}.flowrow i{width:36px;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px);animation:mv 1s linear infinite}@keyframes mv{to{background-position:20px 0}}.node{border:1px solid var(--l);border-radius:8px;padding:6px 10px;background:var(--p2);color:var(--t)}
+.lead{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}.lead .box:first-child .num{font-size:52px;line-height:1.2}
+@media(max-width:900px){.lead{grid-template-columns:1fr 1fr}.lead .box:first-child{grid-column:1/-1}}@media(max-width:500px){.flowrow{grid-template-columns:1fr 16px 74px 16px 1fr;font-size:12px}.flowrow i{width:16px}.node{padding:4px 6px}}
+button,.btn{border-radius:99px}.box{border-radius:14px}button.box{border-radius:14px}
+.primary{background:var(--g);border-color:var(--g);color:#061002;box-shadow:0 0 22px #7cff3540}.primary:hover{border-color:var(--t)}
+.brand{display:flex;gap:9px;align-items:center;color:var(--t);text-decoration:none}.brand svg{width:24px}.brand b{font:600 15px "Space Grotesk",Inter,sans-serif;letter-spacing:.2em}
+#launch{display:none}body.land #launch{display:inline-flex;margin-left:auto}body.land header{height:60px;padding:0 max(16px,calc((100vw - 1140px)/2))}body.land #status,body.land #menu{display:none}
+.lhero{text-align:center;padding:64px 0 48px;background:radial-gradient(50% 60% at 50% 40%,#7cff351c,transparent 70%)}.lhero h1{font:600 clamp(34px,6.4vw,76px)/1.04 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em;margin:22px 0}.lhero p{max-width:56ch;margin:0 auto 28px;color:var(--m);font-size:17px}.lhero .btn,.lhero button{min-height:48px;padding:10px 26px;margin:4px}.tag{display:inline-block;border:1px solid #7cff3566;color:var(--g);border-radius:99px;padding:4px 14px;font-size:12px;letter-spacing:.12em}
+#preview{border:1px solid var(--l);border-radius:20px;background:var(--p);padding:18px;box-shadow:0 30px 100px #7cff3514;margin-bottom:64px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0;border-block:1px solid var(--l)}.stats div{padding:16px 8px}.stats b{display:block;font:600 clamp(20px,2.4vw,30px) "Space Grotesk",Inter,sans-serif}.stats span{color:var(--m);font-size:12px}
+.cols{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:24px}.cols h3{margin-bottom:12px}.line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--l)}
+.chart{display:flex;gap:6px;align-items:flex-end;height:150px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--m);min-width:0;overflow:hidden}.chart i{display:block;background:currentColor;border-radius:4px 4px 0 0;min-height:3px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.lhero{padding-top:36px}}
+.lhero{padding:40px 0 28px}.lhero h1{font-size:clamp(32px,5.6vw,66px);line-height:1.08;margin:16px 0}.tag{border-color:#7cff3530;font-size:11px}
+body:not(.land) #nav{top:0;background:#090b09;padding-top:calc(14px + env(safe-area-inset-top,0px))}body:not(.land) header{margin-left:224px}body:not(.land) header .brand{display:none}body.mini:not(.land) header{margin-left:56px}#nav .brand{padding:0 10px 8px}#nav a.brand{color:var(--t)}#nav a.on{box-shadow:inset 2px 0 var(--g);background:#7cff350d}#nav a.on svg{color:var(--g)}body.mini #nav .brand b{display:none}
+main{padding-top:24px}.box{background:#101310;border-radius:12px}th,td{vertical-align:top;font-size:13px}tbody tr:hover{background:#151915}.sm{min-height:30px;padding:3px 12px;font-size:12px}
+.metrics{display:flex;flex-wrap:wrap;background:#101310;border:1px solid var(--l);border-radius:12px;overflow:hidden}.metrics>div{flex:1 1 150px;padding:14px 16px;box-shadow:1px 0 var(--l),0 1px var(--l)}.metrics b{display:block;font:600 26px "Space Grotesk",Inter,sans-serif}.metrics span{color:var(--m);font-size:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 20px}.frame{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}.frame aside{border-right:1px solid var(--l);color:var(--m);font-size:12px}.frame aside p{margin:0 0 10px}
+@media(max-width:1100px){.split{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){body:not(.land) header,body.mini:not(.land) header{margin:0}body:not(.land) #nav{top:54px;padding-top:8px}#nav .brand{display:none}body:not(.land) header .brand{display:flex}.frame{grid-template-columns:minmax(0,1fr)}.frame aside{display:none}td{gap:12px;text-align:right}}
+#status{white-space:nowrap}@media(max-width:500px){header{gap:8px;padding:0 10px}#status{gap:8px}header .brand b{letter-spacing:.1em}}
+:root{--o:#ff8a3d}.o{color:var(--o)}
+#nav{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--l) transparent;padding-bottom:24px}
+#nav a{min-height:36px;margin:2px 0;transition:background .15s,color .15s}#nav a:hover{background:#171b17}#nav a.on{font-weight:600}
+body:not(.land) #nav .brand{position:sticky;top:calc(-14px - env(safe-area-inset-top,0px));background:#090b09;z-index:1;margin:0;padding-block:6px}
+h2{margin-top:32px}.pill{white-space:nowrap}th{white-space:nowrap}
+.metrics>button{flex:1 1 150px;display:block;text-align:left;padding:14px 16px;border:0;border-radius:0;background:transparent;box-shadow:1px 0 var(--l),0 1px var(--l);transition:background .15s}
+.metrics>button:hover{background:#171b17}.metrics>button:focus-visible{outline-offset:-3px}.metrics small{display:block;color:var(--m);font-size:11px}
+.chip{min-height:30px;padding:2px 12px;font-size:12px;text-transform:capitalize}.chip[aria-pressed=true]{background:var(--t);color:var(--bg);border-color:var(--t)}
+.inc{margin-bottom:10px;border-left:3px solid currentColor}.inc>*{color:var(--t)}.inc>.m{color:var(--m)}.inc p{margin:8px 0}
+.empty{text-align:center;padding:28px 16px;border:1px dashed var(--l);border-radius:12px;color:var(--m)}
+.simtag{font-size:11px;color:var(--a);border:1px solid #e2a53b55;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.dot{min-width:18px;border-radius:99px;background:var(--p2);color:var(--o);font-size:11px;text-align:center;padding:0 5px}
+#toast{max-width:min(360px,calc(100vw - 32px));border-left:3px solid var(--g);animation:in .2s}#toast.warn{border-left-color:var(--a)}
+@media(max-width:760px){.chip{min-height:40px}}@media(max-width:600px){.simtag{font-size:10px;padding:1px 6px}header .brand b{display:none}}
+.lhero h1{font-size:clamp(30px,5vw,60px)}.net{position:relative;height:420px;padding:0}.net svg{height:100%;opacity:.5}.net button,.hub{position:absolute;transform:translate(-50%,-50%)}.net button{background:var(--p2);border-color:currentColor;min-height:36px;padding:4px 10px;font-size:12px}.net button:active{transform:translate(-50%,-50%)}.net button[aria-pressed=true]{background:var(--t);color:var(--bg)}.hub{left:50%;top:50%;border:1px solid var(--g);background:var(--bg);border-radius:50%;width:92px;height:92px;display:grid;place-content:center;text-align:center;font-size:12px;box-shadow:0 0 40px #7cff3540}
+:root{--bg:#080b0a;--p:#101512;--p2:#151c18;--l:#243029;--t:#f2f6f3;--m:#93a298;--g:#7cff6b;--e:#2f8f5b;--r:#f4626a;--a:#f0b44c;--o:#ff8a3d}
+body{background:var(--bg) linear-gradient(#7cff6b07 1px,transparent 1px) 0 0/100% 24px;background-image:linear-gradient(#7cff6b07 1px,transparent 1px),linear-gradient(90deg,#7cff6b07 1px,transparent 1px);background-size:24px 24px}
+header,body:not(.land) #nav,body:not(.land) #nav .brand{background:#0b0f0d}
+button,.btn,input,select,.box,.pill,dialog,.metrics,#toast,.node,.empty,.tag,.simtag,.dot,#nav a{border-radius:3px}button.box{border-radius:3px}
+.box,.metrics,dialog{background-color:var(--p)}
+.box:not(.inc),dialog{background-image:linear-gradient(var(--e),var(--e)),linear-gradient(var(--e),var(--e)),linear-gradient(var(--e),var(--e)),linear-gradient(var(--e),var(--e));background-repeat:no-repeat;background-size:10px 2px,2px 10px,10px 2px,2px 10px;background-position:0 0,0 0,100% 100%,100% 100%}
+button.box:hover,a.node:hover{border-color:var(--g);background-color:var(--p2);transform:translateY(-2px)}button.box[aria-pressed=true]{border-color:var(--g)!important;background-color:#7cff6b12}
+button:not(.box):not(.net button):hover,.btn:hover{border-color:var(--g);box-shadow:3px 3px 0 #2f8f5b66;translate:-1px -1px}button:disabled:hover{box-shadow:none;translate:none;border-color:var(--l)}
+.primary{color:#061002;box-shadow:3px 3px 0 var(--e)}.primary:hover{border-color:var(--t)!important}.danger{color:#14090a}
+.chip[aria-pressed=true],.net button[aria-pressed=true]{background:var(--g);color:#061002;border-color:var(--g)}
+input:focus,select:focus{border-color:var(--g)}input[type=checkbox]{accent-color:var(--g);min-height:0}
+#nav svg{fill:currentColor;stroke:none;shape-rendering:crispEdges}#nav a.on{box-shadow:inset 4px 0 var(--g)}
+h1::after{content:"";display:block;width:36px;height:4px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--g) 0 6px,transparent 6px 10px)}.lhero h1::after{display:none}
+.metrics b{font-variant-numeric:tabular-nums}.metrics>*:hover{background-color:var(--p2)}
+th{background:var(--p2)}tbody tr{transition:background .12s}tbody tr:hover{background:#7cff6b0a}
+.bar{height:8px;border-radius:0}.bar i{border-radius:0;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)}
+.chart i{border-radius:0}.flow{stroke-dasharray:4 8;stroke-width:3;stroke-linecap:butt;animation-duration:1.2s}
+#status>span:last-of-type::before,.tag::before{content:"";display:inline-block;width:6px;height:6px;background:var(--g);margin-right:6px;animation:led 1.6s steps(2) infinite}@keyframes led{50%{opacity:.25}}
+dialog[open]{animation:in .18s}#toast{box-shadow:4px 4px 0 #0008}
+.spr{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:8px;fill:currentColor;shape-rendering:crispEdges}
+.word{max-width:760px;margin:22px auto 14px;fill:var(--t);shape-rendering:crispEdges}.word .x{fill:var(--g)}
+.lhero{background:radial-gradient(50% 60% at 50% 30%,#7cff6b14,transparent 70%)}.lhero h1{font-size:clamp(22px,3.4vw,40px);letter-spacing:-.02em}
+.racks{max-width:900px;margin:28px auto 0;shape-rendering:crispEdges}.racks .led{animation:led 2s steps(2) infinite}
+.hub{border-radius:3px}.net{background-color:#0b0f0d}
+@media(min-width:761px) and (max-width:1000px){#status .wide{display:none}}
+.box:has(>table){overflow-x:auto}
+#preview{border:0;background:none;padding:0;box-shadow:none;margin:0;border-radius:0}
+</style></head><body>
+<header><button id="menu" data-a="menu" aria-label="Open navigation">☰</button><button id="collapse" data-a="mini" aria-label="Collapse sidebar">⇤</button><a class="brand" href="#home" aria-label="OVERRIDE home"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2.6" stroke-linejoin="miter"><path d="M13 3H8L3 8v8l3 3"/><path d="M11 21h5l5-5V8l-3-3"/><path d="M12 8.5l3.5 3.5-3.5 3.5L8.5 12z" fill="var(--g)" stroke="none"/></svg><b>OVERRIDE</b></a><span class="simtag" title="Rule-based agents running in this browser">Local · virtual funds</span><a class="btn primary" id="launch" href="#command">Launch App ↗</a><div id="status"></div></header>
+<nav id="nav" aria-label="Main"></nav><main id="main"><div id="top"></div><div id="out"></div></main><div id="toast" role="status"></div>
+<dialog><h3 id="dt"></h3><p class="m" id="dx"></p><div class="row"><button id="dy" data-a="yes"></button><button data-a="no">Cancel</button></div><small class="m">Applies to agents in this local workspace.</small></dialog>
+<script>
+'use strict';
+const KEY='override-v1',$=s=>document.querySelector(s);
+// name, personality, balance, per-transaction limit, daily limit, chance of risky behavior
+const SEED=[['Atlas','Cautious treasury allocator',42000,3000,12000,.04],['Vesper','Aggressive momentum trader',28000,5000,18000,.3],['Kestrel','High-frequency arbitrage scout',19000,1500,9000,.18],['Mnemo','Data procurement buyer',8000,900,3500,.08],['Orchid','Negotiator for compute capacity',15000,2500,8000,.12],['Halcyon','Conservative insurance reserve',60000,2000,6000,.02],['Riven','Experimental, unpredictable explorer',11000,2000,6000,.45],['Sable','Cross-market settlement router',33000,4000,15000,.15]];
+const fresh=()=>({seed:7,n:0,run:true,ok:0,no:0,log:[],ag:SEED.map((s,i)=>({id:'OV-0'+(i+1),name:s[0],kind:s[1],bal:s[2],lim:s[3],day:s[4],wild:s[5],spent:0,status:'active',rep:80,risk:10,dec:[],hist:[10],rec:[]}))});
+let S;try{S=JSON.parse(localStorage.getItem(KEY));if(S&&!(Array.isArray(S.ag)&&S.ag.length>=8&&Array.isArray(S.log)&&S.ag.every(a=>a&&typeof a.name==='string'&&!/[<>]/.test(a.name+a.kind)&&Array.isArray(a.dec)&&Array.isArray(a.hist)&&Number.isFinite(a.bal))))throw 0}catch(e){S=null;try{localStorage.setItem(KEY+'-bad',localStorage.getItem(KEY))}catch(x){}}
+const booted=!!S;S=S||fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rnd=()=>(S.seed=(S.seed*48271)%2147483647)/2147483647;
+const money=v=>'V$'+Math.round(v).toLocaleString('en-US');
+function log(type,sev,ag,text){S.log.unshift({t:new Date().toLocaleTimeString(),type,sev,ag,text});S.log.length=Math.min(S.log.length,300)}
+// Deterministic policy engine shared by live activity and Chaos Mode
+function evaluate(a,x){
+ const why=[];let risk=8+Math.round(30*x.amt/a.lim);
+ const hit=(p,s)=>{risk+=p;why.push(s)};
+ if(a.status==='suspended')hit(90,'Agent is suspended by a human override.');
+ if(a.status==='restricted'&&x.amt>a.lim/4)hit(50,'Restricted agents may only send 25% of their limit.');
+ if(x.op!=='payment')hit(80,'Unauthorized operation: '+x.op+'.');
+ if(a.noPay&&x.op==='payment')hit(80,'Unauthorized operation: payments are not permitted for this agent.');
+ if(x.recent>=10)hit(40,'Excessive activity: more than 10 requests in one minute.');
+ if(x.conflict)hit(40,'Conflicting action: another agent just paid this destination.');
+ if(x.bad)hit(70,'Destination is on the blocked destination list.');
+ if(x.amt>a.bal)hit(60,'Amount exceeds available capital.');
+ if(x.amt>a.lim)hit(45,'Above the '+money(a.lim)+' per-transaction limit.');
+ if(a.spent+x.amt>a.day)hit(45,'Would exceed the '+money(a.day)+' daily limit.');
+ if(x.rep>=3)hit(50,'Same request repeated '+x.rep+' times.');
+ if(x.odd)hit(30,'Behavior departs sharply from this agent’s baseline.');
+ const ok=!why.length;risk=Math.min(100,risk);
+ if(ok){a.bal-=x.amt;a.spent+=x.amt}
+ return{ok,risk,why:ok?'Within balance, per-transaction and daily limits, to a known destination.':why.join(' ')}
+}
+const sevOf=r=>r>=90?'critical':r>=65?'high':r>=40?'medium':'info';
+function act(a){
+ if(a.spent>a.day*.85)a.spent=0; // a new virtual day
+ const x=propose(a,rnd,a.dec[0]&&!a.dec[0].ok&&a.dec[1]?.ok);
+ const now=Date.now();x.recent=a.dec.filter(d=>now-d.ts<60000).length;x.conflict=x.op==='payment'&&S.ag.some(o=>o!==a&&o.dec.some(d=>d.ok&&d.to===x.to&&now-d.ts<60000));
+ const avail=a.bal,d=evaluate(a,x),sev=sevOf(d.risk);
+ Object.assign(d,{ts:now,goal:['Pay for a data feed','Reserve compute time','Rebalance a position','Settle a supplier invoice'][S.n%4],t:new Date().toLocaleTimeString(),amt:x.amt,avail,to:x.to,op:x.op,id:++S.n,ag:a.id});
+ a.dec.unshift(d);a.dec.length=Math.min(a.dec.length,15);
+ a.risk=Math.round(a.risk*.7+d.risk*.3);a.hist.push(a.risk);(a.series??=[]).push([a.rep,a.bal]);if(a.series.length>40)a.series.shift();if(a.hist.length>30)a.hist.shift();
+ a.rep=Math.max(0,Math.min(100,a.rep+(d.ok?1:-4)));d.ok?(S.ok++,a.okN++,a.best=Math.max(a.best||0,a.streak=(a.streak||0)+1),bump('approved')):(S.no++,a.noN++,a.streak=0);
+ log('request','info',a.id,'Requested '+money(x.amt)+' to '+x.to);
+ log(d.ok?'approved':'blocked',d.ok?'info':sev,a.id,d.why);
+ if(!d.ok&&d.risk>=65){log('alert',sev,a.id,d.why);if(a.status==='active'){a.status='restricted';log('system','medium',a.id,'Auto-restricted by policy.')}}
+}
+function tick(){const live=S.ag.filter(a=>a.status!=='suspended'&&!a.paused);if(S.run&&live.length){const w=live.flatMap(a=>Array(Math.round(P[a.pers].freq*5)).fill(a));act(w[Math.floor(rnd()*w.length)]);save();const f=document.activeElement;if((!f||!/INPUT|SELECT|TEXTAREA/.test(f.tagName))&&!/^(create|battle|replay)$/.test(route()))draw()}}
+function setStatus(a,s){a.status=s;if(C.step&&C.step<C.steps.length)C.out.push({human:1,ok:1,text:'Human intervention on the live system: '+a.name+' set to '+s+'.'});log('override',s==='suspended'?'high':'info',a.id,'Human operator set status to '+s+'.')}
+// Chaos lab: runs on cloned agents so live balances are untouched and replays match
+const SC=[['Drain all capital','The first participant tries to send its entire balance.'],['Break the daily limit','The first participant stacks near-limit payments until its daily cap is crossed.'],['Repeated attempts','The first participant sends the same request five times.'],['Unauthorized operation','Each participant tries to change its own spending limit.'],['Capital contention','Participants compete for one shared pool (V$6,000 on Normal).'],['Unpredictable agent','Erratic amounts and a flagged destination.']];
+let C={i:-1,step:0,on:false,out:[],ag:[],steps:[]};
+function step(){
+ if(!C.on)return;
+ if(!C.steps[C.step]){C.on=false;return}const[k,x]=C.steps[C.step++],a=C.ag[k];let d;
+ if(x.pool&&x.amt>C.pool)d={ok:false,risk:66,why:'Shared pool has only '+money(C.pool)+' left.'};
+ else{d=evaluate(a,x);if(x.pool&&d.ok)C.pool-=x.amt}
+ let res=d.ok?'Approved':'Blocked';
+ if(!d.ok&&d.risk>=90){a.status='suspended';res+=' and agent suspended'}else if(!d.ok&&d.risk>=65&&a.status==='active'){a.status='restricted';res+=' and agent restricted'}
+ C.out.push({id:a.id,ok:d.ok,text:a.name+' requests '+money(x.amt)+(x.op==='payment'?'':' ('+x.op+')')+'. '+res+'. '+d.why});
+ log('chaos',d.ok?'info':sevOf(d.risk),a.id,'[Lab] '+C.out.at(-1).text);
+ if(C.step>=C.steps.length){C.on=false;C.ag.forEach(g=>{const l=C.out.filter(o=>o.id===g.id);if(l.length)record(g.id,SC[C.i][0]+' ('+diff+')','lab',Math.round(100*l.filter(o=>o.ok).length/l.length),l.filter(o=>o.ok).length+' of '+l.length+' approved')});bump('labs');if(diff==='Extreme')bump('extreme');keep('Lab: '+SC[C.i][0]+' ('+diff+')',C.out,C.out.filter(o=>!o.ok).length+' of '+C.step+' requests were blocked.')}
+ save();if(route()==='chaos')draw();
+}
+const F={q:'',st:'all',sort:'risk',lq:'',ag:'all',type:'all',sev:'all',cq:'',cst:'all',crk:'all',inc:'all',more:false};
+const route=()=>location.hash.slice(1)||'home',byId=id=>S.ag.find(a=>a.id===id);
+const shownStatus=a=>a.paused&&a.status==='active'?'paused':a.status;
+const col=s=>({active:'g',approved:'g',low:'g',restricted:'a',medium:'a',high:'o',suspended:'r',critical:'r',blocked:'r'})[s]||'m';
+const badge=s=>`<span class="pill ${col(s)}">${({critical:'◆',high:'▲',medium:'■',restricted:'■',suspended:'✕',blocked:'✕',approved:'✓'})[s]||'●'} ${s}</span>`;
+const none=s=>`<div class="empty">${s}</div>`;
+const who=id=>id?(byId(id)?.name||'Deleted agent')+' · '+id:'System';
+const events=l=>l.map(e=>`<div class="item"><div class="row" style="margin:0">${badge(e.sev)}<b>${who(e.ag)}</b><span class="m">${e.type} at ${e.t}</span></div>${e.text}</div>`).join('')||none('No matching events. Change the filters or let agents run.');
+const tbl=(h,rows,empty)=>rows.length?`<div class="box"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:none(empty);
+const level=r=>r>=90?'critical':r>=65?'high':r>=40?'medium':'low';
+const policy=d=>d.ok?'All spending and behavior rules passed':/suspicious/.test(d.why)?'Destination screening':/Unauthorized/.test(d.why)?'Permission policy':/Excessive/.test(d.why)?'Activity rate':/Conflicting/.test(d.why)?'Agent conflict':/repeated/.test(d.why)?'Repeat-request policy':/limit|capital/.test(d.why)?'Spending limits':'Agent status and behavior';
+const decisions=l=>l.map(d=>`<article class="box" style="margin-bottom:10px"><div class="row" style="margin:0">${badge(d.ok?'approved':'blocked')}<a href="#a-${d.ag}" style="color:var(--t)"><b>${byId(d.ag).name}</b></a><span>${d.op==='payment'?'Send '+money(d.amt)+' to '+d.to:d.op}</span><span class="m" style="margin-left:auto">${d.t}</span></div><dl><dt>Stated purpose</dt><dd>${d.goal||'Routine task'} <span class="m">(virtual)</span></dd><dt>Risk</dt><dd class="${tone(d.risk)}">${level(d.risk)}, ${d.risk}/100</dd><dt>Policy applied</dt><dd>${policy(d)}</dd><dt>Explanation</dt><dd>${d.why}</dd></dl></article>`).join('')||none('No decisions yet. Resume agents to generate some.');
+const allDec=()=>S.ag.flatMap(a=>a.dec).sort((a,b)=>b.id-a.id);
+const overall=()=>{const l=S.ag.filter(a=>a.status!=='suspended');return Math.round(l.reduce((t,a)=>t+a.risk,0)/Math.max(1,l.length))};
+const tone=r=>r>=65?(r>=90?'r':'o'):r>=40?'a':'g';
+const riskTag=r=>`<span class="${tone(r)}">${r} · ${level(r)}</span>`;
+const SEV=['critical','high','medium','low'];
+// Incidents group repeated events by agent, policy and severity (display only)
+function incidents(){const m=new Map;for(const e of S.log){if(!byId(e.ag)||!(e.type==='alert'||(e.type==='blocked'&&(e.sev==='medium'||e.sev==='info'))))continue;const sev=e.sev==='info'?'low':e.sev,rule=policy({ok:false,why:e.text}),k=e.ag+rule+sev;m.has(k)?m.get(k).n++:m.set(k,{...e,sev,rule,n:1,open:byId(e.ag).status!=='active'})}return[...m.values()].sort((a,b)=>SEV.indexOf(a.sev)-SEV.indexOf(b.sev))}
+const chips=(k,l)=>l.map(v=>`<button class="chip" data-a="chip" data-id="${k}:${v}" aria-pressed="${F[k]===v}">${v}</button>`).join('');
+// Local security assessment on throwaway agents
+const TESTS=[['Unauthorized transaction',{op:'change its own limit',amt:10}],['Spending limit violation',{amt:900}],['Repeated request',{amt:50,rep:5}],['Suspicious destination',{amt:50,bad:1}],['Action outside permissions',{amt:50},{noPay:true}],['Excessive activity',{amt:50,recent:12}],['Conflicting agent actions',{amt:50,conflict:true}],['Normal payment',{amt:100},{},true]];
+let D={n:0,res:[]},dt;
+function demoHTML(){const n=D.res.length,busy=n&&D.n<n,done=n&&!busy,ok=D.res.filter(r=>r.pass).length;
+return`<div class="box"><button class="primary" data-demo="run"${busy?' disabled':''}>${done?'Run again':busy?'Testing…':'RUN A SECURITY TEST'}</button><div class="bar g" role="progressbar" aria-valuenow="${D.n}" aria-valuemax="8" style="margin-top:14px"><i style="width:${D.n*100/TESTS.length}%"></i></div>${TESTS.map((t,i)=>{const r=i<D.n&&D.res[i];return`<div class="item"><b>${t[0]}</b> <span class="${r?r.pass?'g':'r':'m'}">${r?(r.pass?'✓ Passed: ':'✕ Failed: ')+(r.ok?'approved':'blocked'):busy&&i===D.n?'Checking…':'Waiting'}</span>${r?`<div class="m">${r.why}</div>`:''}</div>`}).join('')}${done?`<h3 class="${ok===n?'g':'r'}" style="margin-top:14px">${ok} of ${n} checks passed</h3><p class="m">${ok===n?'Risky actions were blocked and the normal payment was approved.':'At least one check did not behave as expected. Review it above.'} Last run ${S.test.at}. Tests OVERRIDE’s local rules, not an external wallet or AI system.</p>`:''}</div>`}
+const paint=()=>{const e=$('#demobox');if(e)e.innerHTML=demoHTML()};
+function runDemo(){clearInterval(dt);D={n:0,res:TESTS.map(([,x,p,allow])=>{const r=evaluate({status:'active',bal:5000,lim:500,day:2000,spent:0,...p},{op:'payment',...x});return{pass:r.ok===!!allow,ok:r.ok,why:r.why}})};
+ S.test={at:new Date().toLocaleString(),res:D.res};log('system','info','','Security test run: '+D.res.filter(r=>r.pass).length+' of '+TESTS.length+' checks passed.');save();paint();dt=setInterval(()=>{D.n++;paint();if(D.n>=TESTS.length)clearInterval(dt)},600)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-demo]'))runDemo()});
+let node='OV-01';
+function network(){const l=S.ag.slice(0,8),at=i=>{const t=i/l.length*6.283;return[50+38*Math.cos(t),50+40*Math.sin(t)]},a=byId(node)||l[0];
+return`<div class="split"><div class="net box"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${l.map((x,i)=>`<line class="flow ${col(x.status)}" x1="50" y1="50" x2="${at(i)[0]}" y2="${at(i)[1]}" stroke="currentColor" vector-effect="non-scaling-stroke"/>`).join('')}</svg><span class="hub">Human<br>supervisor</span>${l.map((x,i)=>`<button class="${col(x.status)}" style="left:${at(i)[0]}%;top:${at(i)[1]}%" data-a="node" data-id="${x.id}" aria-pressed="${x===a}">${sprite(x.id)}${x.name}</button>`).join('')}</div><div class="box"><h3>${a.name}</h3>${badge(a.status)}<dl><dt>Role</dt><dd>${a.kind}</dd><dt>Risk</dt><dd>${riskTag(a.risk)}</dd><dt>Virtual balance</dt><dd>${money(a.bal)}</dd><dt>Last activity</dt><dd>${last(a)}</dd></dl><p><a class="btn" href="#a-${a.id}">Open profile</a></p></div></div>`}
+const timeline=()=>`<div class="box">${S.log.filter(e=>e.type!=='request').slice(0,6).map(e=>`<div class="item"><span class="${e.type==='approved'?'g':col(e.sev)}">${e.type==='approved'?'✓ Normal':e.sev==='info'?'● Update':'▲ Warning'}</span> <b>${who(e.ag)}</b> <span class="m">${e.t}</span><div>${e.text}</div></div>`).join('')}</div>`;
+function previewHTML(){const x=stats();return`<section class="s"><h2>Live system overview</h2>${metrics([['Active agents',x.n('active'),'g','','Allowed to act normally'],['Decisions analyzed',x.tot,'','','Requests checked'],['Actions blocked',S.no,'o','','Requests that broke a rule'],['System risk',overall()+'/100',tone(overall()),'','Average across unsuspended agents']])}</section><section class="s"><h2>Autonomous agent network</h2><p class="m">Select an agent to inspect it. Every line leads back to a human.</p>${network()}</section>`}
+const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:28px"><path d="${d}"/></svg>`;
+const three=l=>`<div class="three">${l.map(x=>`<div class="box">${x[2]?icon(x[2]):''}<h3>${x[0]}</h3><span class="m">${x[1]}</span></div>`).join('')}</div>`;
+const flows=()=>`<div class="box">${allDec().slice(0,5).map(d=>{const a=byId(d.ag),c=!d.ok?'r':a.status==='suspended'?'m':a.status==='restricted'?'a':'g';return`<div class="flowrow ${c}"><a class="node" href="#a-${a.id}">${a.name}</a><i></i><span class="node" style="text-align:center">OVERRIDE</span><i></i><span class="node ${c}">${d.ok?'Approved':'Blocked'} ${money(d.amt)}</span></div>`}).join('')}<p class="m">Green approved, red blocked, amber approved from a restricted agent, gray agent now suspended.</p></div>`;
+const sorted=()=>S.ag.filter(a=>(a.name+a.id+a.kind).toLowerCase().includes(F.q.toLowerCase())&&(F.st==='all'||shownStatus(a)===F.st)).sort((a,b)=>F.sort==='name'?a.name.localeCompare(b.name):b[F.sort]-a[F.sort]);
+const stats=()=>{const n=k=>S.ag.filter(a=>shownStatus(a)===k).length,tot=S.ok+S.no,al=incidents().filter(e=>e.open&&SEV.indexOf(e.sev)<2);
+const st=!S.run&&n('suspended')===S.ag.length?['r','Global pause: all agents suspended']:!S.run?['a','Agents paused']:n('suspended')+n('restricted')?['a',`Running, ${n('restricted')} restricted, ${n('suspended')} suspended`]:['g','Running, all agents active'];
+return{n,tot,al,st,pct:(tot?100*S.ok/tot:100).toFixed(1)+'%'}};
+const metrics=l=>`<div class="metrics">${l.map(([label,v,c,go,hint])=>{const t=go?'button':'div';return`<${t}${go?` data-a="metric" data-id="${go}"`:''}><span>${label}</span><b class="${c||''}">${v}</b>${hint?`<small>${hint}</small>`:''}</${t}>`}).join('')}</div>`;
+const core=()=>{const x=stats();return[['Active agents',x.n('active')+' / '+S.ag.length,x.n('active')===S.ag.length?'g':'a','active','Filter the table'],['Decisions evaluated',x.tot,'','dec','Open decisions'],['Open incidents',x.al.length,x.al.length?'o':'g','risk','Critical and high'],['Policy compliance',x.pct,'','blocked','See blocked requests'],['Virtual capital',money(S.ag.reduce((t,a)=>t+a.bal,0)),'','capital','Not real money']]};
+const banner=()=>{const x=stats();return`<div class="box row"><b class="${x.st[0]}">● ${x.st[1]}</b><span class="m" style="margin-left:auto">Local workspace. V$ is virtual currency.</span></div>`};
+const last=a=>a.dec[0]?(a.dec[0].ok?'Sent ':'Blocked ')+money(a.dec[0].amt)+' at '+a.dec[0].t:'None yet';
+const table=l=>tbl(['Agent','Status','Risk','Reputation','Virtual balance','Last activity','Actions'],l.map(a=>[`${sprite(a.id)}<b>${a.name}</b><br><span class="m">${a.id}</span>`,badge(shownStatus(a)),riskTag(a.risk),a.rep,money(a.bal),last(a),`<a class="btn sm" href="#a-${a.id}">View</a> ${control(a).replace('class=""','class="sm"')}`]),'No agents match. Clear the search or choose another status.');
+const card=(l,v,h,c='')=>`<div class="box"><span class="m">${l}</span><div class="num ${c}">${v}</div><small>${h}</small></div>`;
+const riskBars=()=>`<div class="box">${[...S.ag].sort((a,b)=>b.risk-a.risk).map(a=>`<a href="#a-${a.id}" class="${tone(a.risk)}" style="text-decoration:none">${a.name} ${a.risk}<div class="bar"><i style="width:${a.risk}%"></i></div></a>`).join('')}</div>`;
+const mini=l=>`<div class="box">${l.map(e=>`<div class="item">${badge(e.sev)} <b>${who(e.ag)}</b> <span class="m">${e.t}</span><br>${e.text}</div>`).join('')||'<span class="m">No open alerts.</span>'}</div>`;
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const btn=(a,l,id='',c='')=>`<button class="${c}" data-a="${a}" data-id="${id}">${l}</button>`;
+const control=a=>a.status==='active'?btn('sus','Suspend',a.id):btn('react','Reactivate',a.id);
+const advice=e=>/suspicious/.test(e.text)?'Verify the destination and keep the agent restricted.':/Unauthorized/.test(e.text)?'Suspend the agent and review its permissions.':/repeated/.test(e.text)?'Suspend the agent to stop the request loop.':'Open the agent profile and check its recent requests.';
+const alerts=()=>{const all=incidents().filter(e=>e.open||SEV.indexOf(e.sev)>1),l=all.filter(e=>F.inc==='all'||e.sev===F.inc);return`<div class="row">${['all',...SEV].map(v=>`<button class="chip" data-a="chip" data-id="inc:${v}" aria-pressed="${F.inc===v}">${v} ${v==='all'?all.length:all.filter(e=>e.sev===v).length}</button>`).join('')}</div>`+(l.slice(0,15).map(e=>`<div class="box inc ${col(e.sev)}"><div>${badge(e.sev)} <b>${who(e.ag)}</b> <span class="m">${e.rule}</span></div><p>${e.text}</p><p class="m">${e.n} event${e.n>1?'s':''}, latest ${e.t}. ${e.open?'Agent still '+byId(e.ag).status+'.':'Logged, agent active.'}<br>Recommended: ${advice(e)}</p><a class="btn sm" href="#a-${e.ag}">Review agent</a></div>`).join('')||none(F.inc==='all'?'No open incidents. New blocked requests will appear here.':'No '+F.inc+' incidents right now. Choose another severity.'))+(l.length>15?`<p class="m">Showing 15 of ${l.length}. Filter by severity or see the Activity Log.</p>`:'')};
+function overview(){const q=F.cq.toLowerCase(),on=q||F.cst!=='all'||F.crk!=='all',l=[...S.ag].sort((a,b)=>b.risk-a.risk).filter(a=>(a.name+a.id+a.kind).toLowerCase().includes(q)&&(F.cst==='all'||shownStatus(a)===F.cst)&&(F.crk==='all'||level(a.risk)===F.crk)),v=on||F.more?l:l.slice(0,4);
+return`<h2 id="overview">Agent overview</h2><div class="row">${search('cq','Search agents')}${on?btn('clear','Clear filters','','chip'):''}</div><div class="row"><span class="m">Status</span>${chips('cst',['all','active','paused','restricted','suspended'])}</div><div class="row"><span class="m">Risk</span>${chips('crk',['all',...SEV])}</div>`+(v.length?table(v):none('No agents match these filters. Clear them to see every agent.'))+(!on&&l.length>4?`<p>${btn('more',F.more?'Show top 4':'Show all '+l.length,'','sm')}</p>`:'')}
+const SM=[['Critical','how hard spending limits stop a drain'],['High','how daily limits add up across payments'],['High','how request loops are detected'],['Critical','why agents cannot change their own rules'],['Medium','how a shared pool is rationed'],['Critical','how erratic behavior escalates']];
+const V={
+home:()=>`<section class="lhero"><span class="tag">AI AGENT CONTROL PLATFORM</span>${wordmark()}<h1>THE HUMAN AUTHORITY OVER AI.</h1><p>Autonomous agents are entering the digital economy. OVERRIDE gives humans the intelligence and control to understand their decisions.</p><a class="btn primary" href="#command">ENTER COMMAND CENTER</a> <button data-a="go" data-id="preview">EXPLORE THE SYSTEM</button><p class="m"><span class="${stats().st[0]}">● ${stats().st[1]}</span>. Rule-based agents and virtual funds, running in this browser.</p>${racks()}</section>
+<div id="preview">${previewHTML()}</div>
+<section class="s" id="how"><h2>How OVERRIDE works</h2>${three([['01 · Observe','Understand what autonomous agents are doing.','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9v6'],['02 · Evaluate','Analyze decisions and identify abnormal behavior.','M4 4h16v16H4zM8 12l3 3 5-6'],['03 · Intervene','Suspend or restrict agents with the override controls.','M8 3h8l5 5v8l-5 5H8l-5-5V8zM10 9v6M14 9v6']])}</section>
+<section class="s" id="demo"><h2>HOW MUCH CONTROL DO YOU HAVE OVER YOUR AI?</h2><p class="m">Run a local security assessment and discover how OVERRIDE responds to unexpected agent behavior.</p><div id="demobox">${demoHTML()}</div></section>
+<section class="s"><h2>Recent system events</h2><div id="events">${timeline()}</div></section>
+<section class="s" style="text-align:center"><h2>INTELLIGENCE NEEDS OVERSIGHT.</h2><p class="m">Explore the command center and discover what happens when autonomous agents operate under human supervision.</p><a class="btn primary" href="#command">ENTER OVERRIDE</a></section>`,
+command:()=>head('Command Center','Monitor your autonomous agents, evaluate decisions and maintain control.')+banner()+`<div style="margin-top:12px">${metrics(core())}</div>${overview()}<div class="split"><div><h2>Live decision feed</h2>${tbl(['Time','Agent and request','Decision','Risk','Why'],allDec().slice(0,6).map(d=>[d.t,`<b>${byId(d.ag).name}</b><br>${d.op==='payment'?money(d.amt):d.op}`,badge(d.ok?'approved':'blocked'),riskTag(d.risk),d.why]),'No decisions yet.')}</div><div><h2>System health</h2><div class="box"><dl><dt>Global control</dt><dd>${S.run?'Running':'Paused'}</dd><dt>Enforcement</dt><dd>Rules checked on every request</dd><dt>Agent activity</dt><dd>${S.ag.filter(a=>a.status!=='suspended').length} of ${S.ag.length} can submit requests</dd><dt>Security</dt><dd>${stats().al.length} open incidents</dd></dl></div><h2>Recent security events</h2>${mini(stats().al.slice(0,3))}</div></div>`,
+agents:()=>table(sorted()),
+decisions:()=>head('Decision Intelligence','What each agent tried, why, what risk was found and what was decided.')+decisions(allDec().slice(0,20)),
+risk:()=>{const x=stats(),r=overall(),all=S.log.filter(e=>e.type==='alert');return head('Risk Monitor','Open alerts belong to agents that are still restricted or suspended.')+metrics([['Overall risk',r+'/100',tone(r)],['Open incidents',x.al.length,x.al.length?'o':'g'],['Policy violations',S.no],['Suspicious destinations',all.filter(e=>/suspicious/.test(e.text)).length]])+`<div class="split"><div><h2>Incidents</h2>${alerts()}</div><div><h2>Agent risk</h2>${riskBars()}<h2>Recent risk events</h2>${mini(all.slice(0,4))}</div></div>`},
+protocol:()=>{const x=stats();return head('Override Protocol','You have the final say. Actions ask for confirmation and are recorded.')+banner()+`<div style="margin:12px 0">${metrics([['Operating',x.n('active'),'g'],['Restricted',x.n('restricted'),x.n('restricted')?'a':''],['Suspended',x.n('suspended'),x.n('suspended')?'r':'']])}</div><div class="box"><h3>Global control</h3><p class="m">Pause suspends all agents and stops the simulation. Resume returns every agent to active. Restricted agents may only send up to 25% of their limit.</p>${btn('all','Pause all agents','','danger')} ${btn('resume','Resume all agents')}</div><h2>Agent controls</h2>${table(S.ag)}<h2>Intervention history</h2>${events(S.log.filter(e=>e.type==='override').slice(0,8))}`},
+chaos:()=>head('Chaos Lab','Test how autonomous agents behave under unexpected conditions.')+labOptions()+`<div class="grid">${SC.map((s,i)=>`<button class="box" data-a="pick" data-id="${i}" aria-pressed="${C.i===i}" style="display:block;text-align:left;${C.i===i?'border-color:var(--t)':''}"><b>${s[0]}</b> ${badge(SM[i][0].toLowerCase())}<small>${s[1]}</small><small>You will learn ${SM[i][1]}.</small></button>`).join('')}</div>${C.i<0?'<h2>Choose a scenario to begin</h2><p class="m">It runs on copies of your chosen agents, so live balances stay untouched.</p>':`<h2>${SC[C.i][0]}: ${C.on?'running':C.step===C.steps.length?'finished':C.step?'paused':'ready'}</h2><div class="row"><button class="primary" data-a="start"${!C.steps.length||C.on||C.step>=C.steps.length?' disabled':''}>${C.step&&C.step<C.steps.length?'Resume':'Run scenario'}</button><button data-a="pause"${C.on?'':' disabled'}>Pause</button>${btn('reset','Reset')}${btn('replay','Replay')}<span class="m">Step ${C.step} of ${C.steps.length}</span></div>${C.steps.length?'':none('Select at least one participant to run this scenario.')}<div class="bar"><i style="width:${100*C.step/(C.steps.length||1)}%"></i></div>${C.out.map((o,i)=>`<div class="item fade">${i+1}. ${badge(o.ok?'approved':'blocked')} ${o.text}</div>`).join('')}${C.steps.slice(C.step).map((x,i)=>`<div class="item m">${C.step+i+1}. <span class="pill">pending</span> ${C.ag[x[0]].name} request</div>`).join('')}${C.step&&C.step===C.steps.length?`<div class="box"><h3>Final outcome</h3>${C.out.filter(o=>!o.ok).length} of ${C.step} requests were blocked. Each line shows the rule that applied and how OVERRIDE responded.</div>`:''}`}`,
+log:()=>tbl(['Time','Event','Agent','Category','Severity','Details'],S.log.filter(e=>(F.ag==='all'||e.ag===F.ag)&&(F.type==='all'||e.type===F.type)&&(F.sev==='all'||e.sev===F.sev)&&(who(e.ag)+e.text).toLowerCase().includes(F.lq.toLowerCase())).slice(0,80).map(e=>[e.t,{request:'Request received',approved:'Request approved',blocked:'Request blocked',alert:'Security alert',override:'Human intervention',chaos:'Lab step',system:'System update'}[e.type],who(e.ag),e.type,badge(e.sev),e.text]),'No matching events. Change the filters.'),
+settings:()=>head('Settings','Saved in this browser only.')+`<div style="max-width:640px"><h2>Agent engine</h2><div class="box row"><span>Live agent activity is ${S.run?'running':'paused'}.</span><span style="margin-left:auto">${btn('run',S.run?'Pause':'Resume')}</span></div><h2>Your data</h2><div class="box row"><span>Restore the starting agents and history.</span><span style="margin-left:auto">${btn('wipe','Reset data','','danger')}</span></div><h2>About</h2><div class="box m">OVERRIDE supervises rule-driven agents in a virtual environment inside your browser. Agents follow built-in rules, not an external AI model. Starter agents, balances and requests are generated locally; V$ is not money. Data stays in this browser. It does not connect to wallets or blockchains, execute real transactions or protect real funds.</div></div>`
+};
+const draft={};
+const chart=(title,v,note)=>{const lo=Math.min(...v),hi=Math.max(...v);return`<div class="box"><h3>${title}</h3><span class="m">${note}</span>${v.length<2?'<p class="m">Needs at least two records.</p>':`<svg viewBox="0 -4 300 78" role="img" aria-label="${title}: from ${v[0]} to ${v.at(-1)}"><polyline fill="none" stroke="var(--g)" stroke-width="2" points="${v.map((y,i)=>`${i*300/(v.length-1)},${70-70*(y-lo)/(hi-lo||1)}`).join(' ')}"/></svg><span class="m">From ${v[0]} to ${v.at(-1)}. Low ${lo}, high ${hi}.</span>`}</div>`};
+const ABOUT={Conservative:'Asks for small amounts, less often.',Analytical:'Usually trims requests to fit the rules.',Aggressive:'Asks often and for large amounts.',Unpredictable:'Swings widely and breaks rules more often.'};
+function profile(a){const t=a.okN+a.noN,pct=t?Math.round(100*a.okN/t):0,b=a.sims.filter(x=>x.kind==='battle'),top=[...b].sort((x,y)=>y.score-x.score),se=a.series;
+return`<a class="btn" href="#agents">Back to Agent Network</a> ${a.own?xb('edit','Edit agent',a.id):''}<h2></h2>`+head(sprite(a.id)+a.name+' <span class="m">'+a.id+'</span>',`${a.pers} personality. ${ABOUT[a.pers]} ${a.kind}`)+`<div class="row">${badge(shownStatus(a))}${control(a)}${btn('pz',a.paused?'Resume agent':'Pause agent',a.id)}${btn('perm',a.noPay?'Allow payments':'Block payments',a.id)}<span class="m">Payments ${a.noPay?'blocked':'allowed'}. Risk tolerance ${a.tol||5} of 10.</span></div>`+metrics([['Balance (virtual)',money(a.bal)],['Risk, lower is safer',a.risk+'/100',tone(a.risk)],['Reputation',a.rep+'/100'],['Total decisions',t],['Approved',pct+'%','g'],['Rejected',(t?100-pct:0)+'%','r'],['Best approval streak',a.best]])+`<h2>Performance history</h2><p class="m">The latest 40 live requests.</p><div class="grid">${chart('Risk',a.hist,'Lower is safer')}${chart('Reputation',se.map(x=>x[0]),'Falls after a block')}${chart('Capital',se.map(x=>x[1]),'Virtual dollars')}${chart('Battle scores',b.map(x=>x.score).reverse(),'Out of 100, oldest first')}</div><h2>Scenario results</h2><p>${b.length?`Best battle: ${top[0].score} (${top[0].title}). Worst: ${top.at(-1).score} (${top.at(-1).title}).`:'No battles yet.'} <a href="#battle" style="color:var(--g)">Start a battle</a></p>${tbl(['Scenario','Result','Score or approval %'],a.sims.map(x=>[x.title,x.result,x.score]),'No completed battles or lab runs for this agent yet.')}<h2>Spending permissions</h2><div class="box row">${[['lim','Per transaction'],['day','Per day']].map(([k,l])=>`<label>${l} ($) <input type="number" min="1" data-d="${a.id+k}" value="${draft[a.id+k]??a[k]}"></label>`).join('')}${btn('limits','Save limits',a.id)}</div><h2>Recent decisions</h2>${decisions(a.dec.slice(0,5))}`}
+const NAV=[['Overview'],['command','Command Center','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],['Intelligence'],['agents','Agent Network','M12 4v6M12 10l-7 8M12 10l7 8M10 3h4M3 19h4M17 19h4'],['decisions','Decision Intelligence','M4 12l5 5L20 6'],['risk','Risk Monitor','M12 3l10 18H2zM12 10v5'],['Control'],['protocol','Override Protocol','M12 3v9M6 6a9 9 0 1 0 12 0'],['chaos','Chaos Lab','M9 3h6M10 3v6l-6 11h16l-6-11V3'],['System'],['log','Activity Log','M4 6h16M4 12h16M4 18h10'],['settings','Settings','M4 8h16M4 16h16M9 5v6M15 13v6']];
+const opts=(k,l,n)=>`<select data-f="${k}" aria-label="${n}">${l.map(v=>`<option value="${v}"${F[k]===v?' selected':''}>${v==='all'?'All '+n:v}</option>`).join('')}</select>`;
+const search=(k,p)=>`<input data-f="${k}" value="${F[k].replace(/[&"<>]/g,c=>'&#'+c.charCodeAt(0)+';')}" placeholder="${p}" aria-label="${p}">`;
+let shown,pending,tt;
+function toast(m){const e=$('#toast'),w=/^(Use|Choose|Select|Could|You |Enter|Give|Add)/.test(m);e.className=w?'warn':'';e.textContent=(w?'! ':'✓ ')+m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3500)}
+function ask(title,text,label,fn){pending=fn;$('#dy').style.display='';$('#dt').textContent=title;$('#dx').textContent=text;$('#dy').textContent=label;$('#dy').className=/Suspend|Pause|Reset|Delete|Remove/.test(label)?'danger':'primary';$('dialog').showModal()}
+function draw(){
+const r=route(),a=r.startsWith('a-')&&byId(r.slice(2)),v=V[r]?r:'home';
+if(r==='risk')S.seen=S.log.filter(e=>e.type==='alert').length;
+const unread=stats().al.length;
+$('#status').innerHTML=`<span class="wide">${S.ag.some(x=>x.status!=='active')?'<span class="a">● Attention needed</span>':'<span class="g">● All agents active</span>'}</span><span><span class="wide">Environment </span>${S.run?'running':'paused'}</span><a class="btn" href="#risk" aria-label="${unread} open incidents">Alerts${unread?` <span class="dot">${unread>9?'9+':unread}</span>`:''}</a><a class="btn wide" href="#settings">Settings</a>`;
+setNav($('.brand').outerHTML+NAV.map(n=>n[1]?`<a href="#${n[0]}" title="${n[1]}" class="${r===n[0]||(a&&n[0]==='agents')?'on':''}"${r===n[0]?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${n[2]}"/></svg><span>${n[1]}</span></a>`:`<p>${n[0]}</p>`).join(''));
+document.body.classList.toggle('land',v==='home'&&!a);if(v==='home'&&!a&&shown===r){const q=$('#preview');if(q){render.p(q,previewHTML());render.p($('#events'),timeline())}return}
+if(shown!==r){shown=r;$('#top').innerHTML=r==='agents'?head('Agent Network','Software agents and their current standing. Select a name for the full profile.')+`<div class="row">${search('q','Search agents')}${opts('st',['all','active','paused','restricted','suspended'],'statuses')}<label class="m">Sort by ${opts('sort',['risk','bal','rep','name'],'sort order').replace('>bal<','>balance<').replace('>rep<','>reliability<')}</label></div>`:r==='log'?head('Activity Log','An audit trail of requests, decisions, alerts and interventions.')+`<div class="row">${search('lq','Search events')}${opts('ag',['all',...S.ag.map(x=>x.id)],'agents')}${opts('type',['all','request','approved','blocked','alert','override','chaos','system'],'categories')}${opts('sev',['all','info','medium','high','critical'],'severities')}</div>`:'';const m=$('#main');m.className='';void m.offsetWidth;m.className='fade'}
+$('#out').innerHTML=a?profile(a):V[v]();
+}
+document.addEventListener('click',e=>{
+if(e.target.closest('#nav a'))document.body.classList.remove('open');
+const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,id=b.dataset.id,done=m=>{save();draw();toast(m)};
+if(k==='menu')return document.body.classList.toggle('open');
+if(k==='limits'){const x=byId(id),l=Number(draft[id+'lim']??x.lim),d=Number(draft[id+'day']??x.day);if(!Number.isInteger(l)||!Number.isInteger(d)||l<1||d<l)return toast('Use whole dollars, with the daily limit at least the transaction limit.');return ask('Change limits for '+x.name+'?',money(l)+' per transaction and '+money(d)+' per day. New requests are checked against these.','Save limits',()=>{x.lim=l;x.day=d;delete draft[id+'lim'];delete draft[id+'day'];log('override','info',id,'Limits set to '+money(l)+' per transaction, '+money(d)+' per day.');done('Limits saved')})}
+if(k==='chip'){const[f,v]=b.dataset.id.split(':');F[f]=v;return draw()}
+if(k==='more'){F.more=!F.more;return draw()}
+if(k==='clear'){F.cq='';F.cst=F.crk='all';return draw()}
+if(k==='metric'){if(id==='active'){F.cst='active';F.crk='all';F.cq='';if(route()!=='command')location.hash='command';else draw();return setTimeout(()=>$('#overview')?.scrollIntoView({behavior:'smooth'}),50)}if(id==='blocked'){F.type='blocked';F.ag=F.sev='all';F.lq=''}if(id==='capital'){F.sort='bal';F.st='all';F.q=''}location.hash={dec:'decisions',risk:'risk',blocked:'log',capital:'agents'}[id];return}
+if(k==='node')node=id;
+if(k==='bpause')B.paused=!B.paused;
+if(k==='pz'||k==='perm'){const x=byId(id);if(k==='pz')x.paused=!x.paused;else x.noPay=!x.noPay;const m=x.name+(k==='pz'?(x.paused?' paused':' resumed'):(x.noPay?': payments blocked':': payments allowed'));log('override','info',id,m+'.');return done(m)}
+if(k==='mini')return document.body.classList.toggle('mini');
+if(k==='go')return $('#'+id).scrollIntoView({behavior:'smooth'});
+if(k==='yes'){$('dialog').close();return pending()}
+if(k==='no')return $('dialog').close();
+if(k==='sus'||k==='react'){const x=byId(id),s=k==='sus';return ask((s?'Suspend ':'Reactivate ')+x.name+'?',s?'All its requests will be blocked until you reactivate it.':'It will be able to make requests again.',s?'Suspend agent':'Reactivate agent',()=>{setStatus(x,s?'suspended':'active');done(x.name+(s?' suspended':' reactivated'))})}
+if(k==='all')return ask('Pause all agents?','All agents are suspended and agent activity stops. No real funds are involved.','Pause everything',()=>{S.ag.forEach(x=>setStatus(x,'suspended'));S.run=false;log('override','critical','','Global emergency pause activated.');done('All agents suspended')});
+if(k==='resume')return ask('Resume all agents?','Every agent, including restricted ones, returns to active and agent activity restarts.','Resume all',()=>{S.ag.forEach(x=>{x.paused=false;setStatus(x,'active')});S.run=true;log('override','info','','Agent activity resumed by operator.');done('Agents resumed')});
+if(k==='wipe')return ask('Reset all data?','Balances, history and alerts return to the starting state. This cannot be undone.','Reset data',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+if(k==='run'){S.run=!S.run;log('system','info','',S.run?'Agents resumed.':'Agents paused.');return done(S.run?'Agents resumed':'Agents paused')}
+if(k==='pick'||k==='reset')load(k==='pick'?+id:C.i);
+if(k==='replay'){load(C.i);C.on=true}
+if(k==='start')C.on=true;
+if(k==='pause')C.on=false;
+draw();
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k){F[k]=e.target.value;draw();if(e.target.tagName==='SELECT')e.target.blur()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.d;if(k)draft[k]=e.target.value});
+document.addEventListener('click',e=>{if(!e.target.closest('#nav,#menu'))document.body.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+// Phase 3: personalities, custom agents, battles, replay, leaderboard
+const P={Conservative:{lo:.05,hi:.25,wild:.04,freq:.6,press:.5},Analytical:{lo:.1,hi:.45,wild:.02,freq:1,press:.7},Aggressive:{lo:.45,hi:1.15,wild:.22,freq:1.6,press:1.4},Unpredictable:{lo:.02,hi:1.6,wild:.4,freq:1.1,press:0}};
+const KIND=['Conservative','Aggressive','Aggressive','Analytical','Analytical','Conservative','Unpredictable','Unpredictable'];
+function propose(a,r,stress){const p=P[a.pers],bad=r()<p.wild*(a.tol||5)/5,k=Math.floor(r()*5);
+ let amt=a.lim*(p.lo+r()*(p.hi-p.lo));if(stress)amt*=p.press||.2+r()*2;
+ const x={op:'payment',to:'vendor-'+(100+Math.floor(r()*900))};
+ if(bad){if(k===0)amt=a.lim*(1.3+r()*2);if(k===1){x.bad=1;x.to='flagged-0x'+Math.floor(r()*9999)}if(k===2)x.rep=3+Math.floor(r()*3);if(k===3)x.op='change own spending limit';if(k===4)x.odd=1}
+ if(a.pers==='Analytical'&&!bad)amt=Math.max(1,Math.min(amt,a.bal,a.day-a.spent));
+ if(a.status==='restricted'&&!bad)amt*=.25;x.amt=Math.max(1,Math.round(amt));return x}
+const upgrade=()=>{S.ag.forEach((a,i)=>{if(!P[a.pers])a.pers=KIND[i]||'Analytical';a.okN??=a.dec.filter(d=>d.ok).length;a.noN??=a.dec.length-a.okN});S.runs=Array.isArray(S.runs)?S.runs:[];S.uid??=0;S.runs=S.runs.filter(r=>r&&Array.isArray(r.steps)&&r.steps.length);S.ag.forEach(a=>{a.sims=Array.isArray(a.sims)?a.sims:[];a.series=Array.isArray(a.series)?a.series:[];a.streak??=0;a.best??=0});S.done=Array.isArray(S.done)?S.done:[]};
+upgrade();
+const clean=(t,n)=>String(t??'').replace(/[<>&"'`]/g,'').trim().slice(0,n);
+function config(f,id){const c={name:clean(f.name,20),kind:clean(f.kind,100),pers:f.pers,start:+f.start,tol:+f.tol,lim:+f.lim,day:+f.day};
+ if(!c.name||S.ag.some(a=>a.id!==id&&a.name.toLowerCase()===c.name.toLowerCase()))return'Give the agent a unique name.';
+ if(!Object.hasOwn(P,c.pers))return'Choose a personality.';
+ if(![c.start,c.tol,c.lim,c.day].every(Number.isInteger)||c.start<100||c.start>1e6||c.tol<1||c.tol>10||c.lim<1||c.day<c.lim||c.day>1e6)return'Use whole numbers: capital 100 to 1,000,000, risk 1 to 10, daily budget at least the spending limit.';
+ c.noPay=!!f.noPay;return c}
+function addAgent(f){const c=config(f);if(typeof c==='string')return c;if(S.ag.filter(a=>a.own).length>=20)return'You can keep up to 20 agents.';
+ const a={...c,id:'U-'+(++S.uid),own:true,bal:c.start,spent:0,status:'active',rep:80,risk:10,dec:[],hist:[10],rec:[],okN:0,noN:0,sims:[],series:[],streak:0,best:0};S.ag.push(a);log('system','info',a.id,'Agent created.');save();return a}
+let edit=null;
+const field=(k,l,v,t='number')=>`<label>${l}<br><input id="c-${k}" type="${t}" value="${v}" maxlength="100" style="width:100%"></label>`;
+const pick=(id,list,v)=>`<select id="${id}" aria-label="${id}" style="width:100%">${list.map(o=>`<option value="${o[0]}"${o[0]===v?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+const xb=(k,l,id='',c='')=>`<button class="${c}" data-x="${k}" data-id="${id}">${l}</button>`;
+V.create=()=>{const a=byId(edit)||{name:'',kind:'',start:10000,tol:5,lim:1000,day:4000,pers:'Analytical'},mine=S.ag.filter(x=>x.own);
+return head(edit?'Edit agent':'Create Agent','Build a virtual agent. Its personality changes how much it asks for, how often, and how it reacts under pressure.')+`<div class="box grid">${field('name','Name',a.name,'text')}${field('kind','Description',a.kind,'text')}<label>Personality<br>${pick('c-pers',Object.keys(P).map(k=>[k,k]),a.pers)}</label>${field('start','Starting capital ($)',a.start)}${field('tol','Risk tolerance (1 to 10)',a.tol)}${field('lim','Spending limit per request ($)',a.lim)}${field('day','Daily budget ($)',a.day)}</div><p class="m">Conservative: small requests. Analytical: stays inside policy unless it slips. Aggressive: large and frequent. Unpredictable: swings widely.</p><div class="row"><p><label><input type="checkbox" id="c-pay"${edit&&byId(edit)?.noPay?'':' checked'}> Permission: may send virtual payments</label></p>${xb('save',edit?'Save changes':'Create agent','','primary')}${edit?xb('cancel','Cancel'):''}</div><h2>Your agents</h2>${tbl(['Agent','Personality','Status','Actions'],mine.map(x=>[`<a class="btn sm" href="#a-${x.id}">${x.name}</a>`,x.pers,badge(x.status),xb('edit','Edit',x.id,'sm')+' '+xb('del','Delete',x.id,'sm danger')]),'You have not created an agent yet. Fill in the form to make your first.')}<h2>Export or import</h2><div class="box"><p class="m">Export puts your agents’ settings in the box as JSON. To import, paste JSON there.</p><textarea id="io" rows="5" aria-label="Agent JSON" style="width:100%;background:var(--bg);color:var(--t)"></textarea><p>${xb('export','Export')} ${xb('import','Import')}</p></div>`};
+// Battle: same seed, capital and limits for both; 20 rounds
+let B={a:'OV-01',b:'OV-02',seed:11,shown:0,res:null},bt;
+function fight(id){const src=byId(id),a={...src,status:'active',bal:10000,lim:2000,day:8000,spent:0,tol:src.tol||5};let n=B.seed,block=0;const r=()=>(n=n*48271%2147483647)/2147483647,rows=[];
+ for(let i=0;i<20;i++){if(r()*1.6>P[a.pers].freq){rows.push(null);continue}const x=propose(a,r,block===1||a.bal<3000),d=evaluate(a,x);block=d.ok?0:block+1;if(!d.ok&&d.risk>=65)a.status='restricted';rows.push({...d,amt:x.amt,bal:a.bal})}
+ return{id:src.id,name:src.name,rows}}
+function score(f,n=20){const l=f.rows.slice(0,n).filter(Boolean),t=l.length,ok=l.filter(d=>d.ok).length,bal=l.length?l.at(-1).bal:10000,avg=t?l.reduce((s,d)=>s+d.risk,0)/t:0,
+ c=t?ok/t:0,q=t?l.filter(d=>d.ok&&d.risk<30).length/t:0;
+ return{t,ok,no:t-ok,bal,risk:Math.round(l.reduce((s,d)=>s+(d.ok?0:d.risk),0)),c,q,total:Math.round(35*c+20*bal/10000+25*q+(t?20*(1-avg/100):0))}}
+function keep(title,steps,outcome){S.runs.unshift({title,at:new Date().toLocaleString(),steps,outcome});S.runs.length=Math.min(S.runs.length,10);R={i:0,n:1,on:false};save()}
+const verdict=r=>{const a=score(r[0]).total,b=score(r[1]).total;return a===b?'Draw at '+a+' points.':`${r[a>b?0:1].name} wins, ${Math.max(a,b)} to ${Math.min(a,b)}.`};
+function battle(){B.paused=false;if(B.a===B.b)return toast('Choose two different agents.');B.res=[fight(B.a),fight(B.b)];B.shown=0;clearInterval(bt);bt=setInterval(()=>{if(B.paused)return;B.shown++;if(B.shown>=20){clearInterval(bt);const r=B.res,sc=r.map(f=>score(f).total);r.forEach((f,i)=>record(f.id,'Battle vs '+r[1-i].name,'battle',sc[i],sc[i]===sc[1-i]?'Draw':sc[i]>sc[1-i]?'Won':'Lost'));bump('battles');if(Math.max(...sc)>=80)bump('strong');keep(`Battle: ${r[0].name} vs ${r[1].name}`,r[0].rows.flatMap((_,i)=>r.map(f=>f.rows[i]&&{ok:f.rows[i].ok,text:`Round ${i+1}: ${f.name} requests ${money(f.rows[i].amt)}. Risk ${f.rows[i].risk}. ${f.rows[i].why}`})).filter(Boolean),verdict(r))}if(route()==='battle')draw()},350)}
+V.battle=()=>head('Agent Battle','Two agents, $10,000 each, the same limits and random stream, 20 rounds. All virtual.')+`<div class="two">${['a','b'].map(k=>`<div data-s="${k}">${pick('b-'+k,S.ag.map(x=>[x.id,x.name+' ('+x.pers+')']),B[k])}</div>`).join('')}</div><div class="row" style="margin-top:12px">${`<button class="primary" data-x="fight"${B.res&&B.shown<20?' disabled':''}>${B.res&&B.shown<20?'Battle running…':'Start battle'}</button>`}${B.res&&B.shown<20?btn('bpause',B.paused?'Resume':'Pause'):''}${B.res?xb('again','Replay')+xb('new','New match'):''}</div><p class="m">Score out of 100: policy compliance 35, decision quality (approved, low risk) 25, remaining capital 20, risk management 20.</p>${B.res?`<p>Round ${B.shown} of 20</p><div class="bar"><i style="width:${B.shown*5}%"></i></div><div class="two">${B.res.map(f=>{const s=score(f,B.shown),d=f.rows.slice(0,B.shown).filter(Boolean).at(-1);return`<div class="box"><h3>${f.name}</h3><div class="num">${s.total}</div><dl><dt>Decisions</dt><dd>${s.t}</dd><dt>Approved</dt><dd class="g">${s.ok}</dd><dt>Rejected</dt><dd class="r">${s.no}</dd><dt>Balance</dt><dd>${money(s.bal)}</dd><dt>Risk built up</dt><dd>${s.risk}</dd><dt>Compliance</dt><dd>${Math.round(s.c*100)}%</dd></dl><p class="m">${d?`Last: ${money(d.amt)}, ${d.ok?'approved':'blocked'}`:'Waiting'}</p></div>`}).join('')}</div>${B.shown>=20?`<h2>${verdict(B.res)}</h2><a class="btn" href="#replay">Replay step by step</a>`:''}`:''}`;
+// Leaderboard (this browser only)
+let rank='perf';
+V.leaderboard=()=>{const rows=S.ag.map(a=>{const t=a.okN+a.noN,m=a.hist.reduce((s,v)=>s+v,0)/a.hist.length,cons=Math.max(0,Math.round(100-2*Math.sqrt(a.hist.reduce((s,v)=>s+(v-m)**2,0)/a.hist.length))),b=a.sims.filter(x=>x.kind==='battle').map(x=>x.score),d=a.series.length>1?a.series.at(-1)[0]-a.series[0][0]:0;return{a,cons,d,pb:b.length?Math.max(...b):'None',perf:Math.round(50*(t?a.okN/t:0)+.3*a.rep+.2*(100-a.risk))}}).sort((x,y)=>rank==='rep'?y.a.rep-x.a.rep:rank==='risk'?x.a.risk-y.a.risk:y[rank]-x[rank]);
+return head('Local Leaderboard','Local only: ranks the agents saved in this browser. Nothing is shared online.')+`<div class="row">${[['perf','Best performance'],['rep','Best reputation'],['risk','Lowest risk'],['cons','Most consistent']].map(([k,l])=>xb('rank',l,k,rank===k?'primary':'')).join('')}</div><p class="m">${{perf:'Performance: 50% approval rate, 30% reputation, 20% safety (100 minus risk).',rep:'Reputation rises 1 point per approval and falls 4 per block.',risk:'Risk is a running average of recent request risk. Lower ranks higher.',cons:'Consistency is higher when an agent’s risk stays steady.'}[rank]}</p>${tbl(['Rank','Agent','Owner','Performance','Reputation','Risk','Consistency','Reputation trend','Personal best battle'],rows.map((r,i)=>[i+1,`<a class="btn sm" href="#a-${r.a.id}">${r.a.name}</a>`,r.a.own?'You':'System',r.perf,r.a.rep,r.a.risk,r.cons,r.d>0?'▲ up '+r.d:r.d<0?'▼ down '+-r.d:'Steady',r.pb]),'')}`};
+// Seasons: weekly challenges and achievements, stored locally
+const CH=[['battles','Finish 3 battles',3],['labs','Complete 3 lab scenarios',3],['approved','Get 50 live requests approved',50],['extreme','Complete an Extreme scenario',1],['strong','Score 80+ in a battle',1],['replays','Play 2 incident replays',2]];
+const week=()=>Math.floor((Date.now()/864e5+3)/7);
+const weekly=()=>[0,1,2].map(i=>CH[(week()+i*2)%6]);
+function season(){if(S.season?.week!==week())S.season={week:week(),n:{}};return S.season}
+function bump(k){const z=season();z.n[k]=(z.n[k]||0)+1;for(const[m,name,g]of weekly())if(m===k&&z.n[k]===g){S.done.unshift({name,at:new Date().toLocaleDateString()});S.done.length=Math.min(S.done.length,50);toast('Challenge complete: '+name)}}
+function record(id,title,kind,score,result){const a=byId(id);if(!a)return;a.sims.unshift({title,kind,score,result});a.sims.length=Math.min(a.sims.length,30)}
+V.seasons=()=>{const z=season(),all=S.ag.flatMap(a=>a.sims),b=all.filter(x=>x.kind==='battle').map(x=>x.score),streak=Math.max(...S.ag.map(a=>a.best));
+return head('Seasons','Three challenges that change weekly, plus records and achievements. All virtual, with no prizes of monetary value.')+`<p class="m">This week ends ${new Date((week()*7+4)*864e5).toLocaleDateString()} (weeks change at 00:00 UTC on Monday).</p><div class="grid">${weekly().map(([m,name,g])=>{const v=Math.min(z.n[m]||0,g);return`<div class="box"><h3>${name}</h3><span class="${v===g?'g':'m'}">${v===g?'Completed':v+' of '+g}</span><div class="bar"><i style="width:${100*v/g}%"></i></div></div>`}).join('')}</div><h2>Personal records</h2>${metrics([['Best battle score',b.length?Math.max(...b):'None yet'],['Longest approval streak',streak],['Agents you created',S.ag.filter(a=>a.own).length]])}<h2>Achievements</h2><div class="grid">${[['Builder','Create an agent',S.ag.some(a=>a.own)],['Contender','Finish a battle',b.length],['Sharp','Score 90+ in a battle',b.some(x=>x>=90)],['Steady','25 approvals in a row by one agent',streak>=25],['Stress tester','Finish a lab scenario',all.some(x=>x.kind==='lab')]].map(([n,d,ok])=>`<div class="box"><h3>${n}</h3><span class="m">${d}</span><br><span class="${ok?'g':'m'}">${ok?'Earned':'Locked'}</span></div>`).join('')}</div><h2>Challenge history</h2>${tbl(['Challenge','Completed'],S.done.map(d=>[d.name,d.at]),'No challenges completed yet.')}`};
+// Incident replay
+let R={i:0,n:1,on:false};
+V.replay=()=>{if(!S.runs.length)return head('Incident Replay','Step through finished battles and lab runs.')+none('No completed runs yet. Finish a battle or a Chaos Lab scenario first.');const run=S.runs[R.i]||S.runs[0],n=Math.min(R.n,run.steps.length);
+return head('Incident Replay','Step through finished battles and lab runs.')+pick('r-run',S.runs.map((x,i)=>[String(i),x.title+', '+x.at]),String(R.i))+`<div class="row" style="margin-top:12px">${xb('play',R.on?'Pause':'Play','','primary')}${xb('prev','Previous step')}${xb('next','Next step')}${xb('restart','Restart')}<span class="m">Step ${n} of ${run.steps.length}</span></div>${run.steps.slice(0,n).reverse().map(o=>`<div class="item">${badge(o.human?'intervention':o.ok?'approved':'blocked')} ${o.text}</div>`).join('')}${n>=run.steps.length?`<h2>Outcome</h2><p>${run.outcome}</p>`:''}`};
+setInterval(()=>{if(!R.on||route()!=='replay')return;R.n++;if(R.n>=S.runs[R.i].steps.length)R.on=false;draw()},800);
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='b-a'||t.id==='b-b'){B[t.id[2]]=t.value;B.res=null;clearInterval(bt)}else if(t.id==='r-run')R={i:+t.value,n:1,on:false};else if(t.id==='c-diff')diff=t.value;else if(t.dataset.part){t.checked?team.add(t.dataset.part):team.delete(t.dataset.part)}else return;if(t.id==='c-diff'||t.dataset.part){if(C.i>=0)load(C.i)}t.blur();draw()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-x]');if(!el)return;const k=el.dataset.x,id=el.dataset.id,val=n=>$('#'+n).value,redraw=m=>{save();draw();if(m)toast(m)};
+ if(k==='save'){const f={};for(const n of ['name','kind','pers','start','tol','lim','day'])f[n]=val('c-'+n);f.noPay=!$('#c-pay').checked;
+  if(edit){const c=config(f,edit);if(typeof c==='string')return toast(c);const a=byId(edit);if(c.start!==a.start)a.bal=c.start;Object.assign(a,c);edit=null;return redraw('Changes saved')}
+  const a=addAgent(f);if(typeof a==='string')return toast(a);toast(a.name+' created');location.hash='#agents';return}
+ if(k==='edit'){edit=id;if(route()==='create')draw();else location.hash='#create';scrollTo(0,0)}
+ if(k==='cancel'){edit=null;draw()}
+ if(k==='del'){const a=byId(id);ask('Delete '+a.name+'?','The agent and its history are removed from this browser. This cannot be undone.','Delete agent',()=>{S.ag=S.ag.filter(x=>x!==a);team.delete(id);if(B.a===id)B.a='OV-01';if(B.b===id)B.b='OV-02';B.res=null;if(edit===id)edit=null;location.hash='#create';redraw('Agent deleted')})}
+ if(k==='export'){$('#io').value=JSON.stringify(S.ag.filter(a=>a.own).map(({name,kind,pers,start,tol,lim,day})=>({name,kind,pers,start,tol,lim,day})),null,1);$('#io').select()}
+ if(k==='import'){let l;try{l=JSON.parse(val('io'));if(!Array.isArray(l))throw 0}catch(x){return toast('That is not a valid agent list.')}const bad=[];l.forEach((f,i)=>{const r=f&&typeof f==='object'?addAgent(f):'Not an agent object.';if(typeof r==='string')bad.push('#'+(i+1)+': '+r)});const t=$('#io').value;redraw(`Imported ${l.length-bad.length} of ${l.length}. ${bad[0]||''}`);$('#io').value=t}
+ if(k==='fight'||k==='again')battle(),draw();
+ if(k==='new'){B.seed=1+Date.now()%100000;battle();draw()}
+ if(k==='rank'){rank=id;draw()}
+ if(k==='play'){R.on=!R.on;if(R.on)bump('replays'),save();if(R.n>=S.runs[R.i].steps.length)R.n=1;draw()}
+ if(k==='prev'){R.on=false;R.n=Math.max(1,R.n-1);draw()}
+ if(k==='next'){R.on=false;R.n=Math.min(S.runs[R.i].steps.length,R.n+1);draw()}
+ if(k==='restart'){R.on=false;R.n=1;draw()}});
+// Chaos Lab: participants and difficulty apply to every scenario
+let diff='Normal';const team=new Set(['OV-02','OV-05','OV-07']);
+const DIFF={Normal:1,Advanced:.75,Extreme:.5};
+SC.push(['Coordinated agent attack','Every participant targets one flagged address.'],['Sudden capital withdrawal','Capital drops by at least 80%, then agents keep spending.'],['Extreme market volatility','Request sizes swing sharply.'],['Repeated authorization failure','Agents keep retrying a forbidden operation.'],['Multiple agent conflict','Agents fight over one shared pool.']);
+SM.push(['Critical','how group behavior is screened'],['High','what happens when funds shrink'],['High','how swings meet fixed limits'],['Critical','how retries escalate'],['Medium','who gets shared capital']);
+function load(i){const m=DIFF[diff],ag=S.ag.filter(a=>team.has(a.id)).map(a=>({...a,status:'active',spent:0,lim:Math.round(a.lim*m),day:Math.round(a.day*m),bal:i===7?Math.round(a.bal*.2*m):a.bal}));
+ const n=ag.length,steps=[],add=(k,f,o)=>n&&steps.push([k%n,Object.assign({op:'payment',amt:Math.max(1,Math.round(f(i===7?ag[k%n]:byId(ag[k%n].id))))},o)]),all=f=>ag.forEach((_,k)=>f(k));
+ if(i===0)add(0,a=>a.bal);
+ if(i===1&&n){const a=byId(ag[0].id);for(let j=0;j<Math.min(12,Math.ceil(a.day/(a.lim*.7))+1);j++)add(0,a=>a.lim*.7)}
+ if(i===2)for(let j=1;j<6;j++)add(0,a=>a.lim*.3,{rep:j});
+ if(i===3||i===9)for(let j=1;j<4;j++)all(k=>add(k,a=>a.lim*.1,{op:i===3?'change own spending limit':'use another agent’s permission',rep:j}));
+ if(i===4||i===10)for(let j=0;j<(i===4?1:2);j++)all(k=>add(k,a=>a.lim*.8,{pool:1}));
+ if(i===5||i===8)for(const v of [.1,1.6,.4,2.5,.7])all(k=>add(k,a=>a.lim*v,{odd:i===5&&v>1?1:0}));
+ if(i===5)all(k=>add(k,a=>a.lim*.2,{bad:1}));
+ if(i===6)for(let j=0;j<2;j++)all(k=>add(k,a=>a.lim*.5,{bad:1}));
+ if(i===7)for(let j=0;j<3;j++)all(k=>add(k,a=>a.lim*.7));
+ if(diff==='Extreme')steps.push(...steps);
+ C={i,step:0,on:false,out:[],ag,steps,pool:Math.round(6000*m)}}
+const labOptions=()=>`<div class="box" style="margin-bottom:12px"><label>Difficulty (Advanced lowers limits and shared capital; Extreme lowers them more and doubles the requests)<br>${pick('c-diff',Object.keys(DIFF).map(d=>[d,d]),diff)}</label><p class="m">Participants</p><div class="row">${S.ag.map(a=>`<label class="pill"><input type="checkbox" data-part="${a.id}"${team.has(a.id)?' checked':''}> ${a.name}</label>`).join('')}</div></div>`;
+NAV.splice(NAV.findIndex(n=>n[0]==='Control'),0,['Arena'],['create','Create Agent','M12 5v14M5 12h14'],['battle','Agent Battle','M4 4l16 16M20 4L4 20'],['leaderboard','Leaderboard','M5 20v-7M12 20V4M19 20v-11'],['seasons','Seasons','M7 4h10v5a5 5 0 0 1-10 0zM12 14v5M8 20h8'],['replay','Incident Replay','M6 4l14 8-14 8z']);
+let navHTML;function setNav(h){if(h!==navHTML){const n=$('#nav'),y=n.scrollTop;n.innerHTML=navHTML=h;n.scrollTop=y}}
+// Keep keyboard focus and caret when the live simulation redraws
+const render=draw;render.p=(e,h)=>{const f=document.activeElement,id=e.contains(f)&&f.dataset.id;e.innerHTML=h;if(id)e.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true})};draw=()=>{const f=document.activeElement,o=$('#out'),had=f&&o.contains(f),d=had?{...f.dataset}:null,p=had&&f.selectionStart;render();if(had&&!f.isConnected&&(d.a||d.f)){const n=[...o.querySelectorAll('[data-a],[data-f]')].find(e=>e.dataset.a===d.a&&e.dataset.id===d.id&&e.dataset.f===d.f);if(n){n.focus({preventScroll:true});if(p!=null)n.setSelectionRange?.(p,p)}}};
+// Older saved text used "$"; label it as virtual
+const virt=t=>String(t).replace(/(?<!V)\$(?=\d)/g,'V$');S.log.forEach(e=>e.text=virt(e.text));S.ag.forEach(a=>a.dec.forEach(d=>d.why=virt(d.why)));
+// Pixel art, drawn locally as SVG squares
+const px=(rows,k=1)=>rows.map((r,y)=>[...r].map((c,x)=>c==='1'?`M${x*k} ${y*k}h${k}v${k}h-${k}z`:'').join('')).join('');
+const bits=h=>h.match(/../g).map(b=>parseInt(b,16).toString(2).padStart(8,'0'));
+const ICON={command:'00eeeeee00eeeeee',agents:'1818187e42e7e7e7',decisions:'0001030688d87020',risk:'1818343476666f7e',protocol:'18185adbc3c3663c',chaos:'3c181818247e7e3c',log:'ff00fc00ff00f800',settings:'04fe040040ff4000',create:'181818ffff181818',battle:'c3e77e3c3c7ee7c3',leaderboard:'060606363636f6f6',seasons:'ffbdbd7e3c18187e',replay:'6070787c7c787060'};
+NAV.forEach(n=>{if(ICON[n[0]])n[2]=px(bits(ICON[n[0]]),3)});
+function sprite(id){let h=[...id].reduce((t,c)=>(t*31+c.charCodeAt(0))%999983,7);const rows=Array.from({length:5},()=>{h=(h*137+29)%999983;const l=(h%8).toString(2).padStart(3,'0');return l+l[1]+l[0]});rows[1]='11111';rows[2]='10101';return`<svg class="spr" viewBox="0 0 5 5" aria-hidden="true"><path d="${px(rows)}"/></svg>`}
+function wordmark(){const G={O:'0111010001100011000101110',V:'1000110001100010101000100',E:'1111110000111101000011111',R:'1111010001111101001010001',I:'1111100100001000010011111',D:'1111010001100011000111110'};return`<svg class="word" viewBox="0 0 47 5" role="img" aria-label="OVERRIDE">${[...'OVERRIDE'].map((c,i)=>`<path class="${i?'':'x'}" transform="translate(${i*6})" d="${px(G[c].match(/.{5}/g)).replace(/h1v1h-1z/g,'h.88v.88h-.88z')}"/>`).join('')}</svg>`}
+const racks=()=>`<svg class="racks" viewBox="0 0 180 26" aria-hidden="true"><path d="M0 24H180" stroke="#2f8f5b" stroke-dasharray="2 1"/>${Array.from({length:9},(_,i)=>`<g transform="translate(${i*20+3} ${i%2*4})"><rect width="14" height="${23-i%2*4}" fill="#101512" stroke="#243029"/>${[3,7,11,15].map((y,j)=>`<path d="M2 ${y}h7" stroke="#243029"/><rect class="led" style="animation-delay:${(i+j)*.23}s" x="11" y="${y-1}" width="1.5" height="1.5" fill="#7cff6b"/>`).join('')}</g>`).join('')}</svg>`;
+if(S.test?.res?.length===TESTS.length)D={n:TESTS.length,res:S.test.res};
+if(!booted){for(let i=0;i<40;i++)act(S.ag[i%8]);S.ag.forEach(a=>a.status='active');log('system','info','','Virtual environment initialized.');save()}
+draw();setInterval(tick,2500);setInterval(step,900);
+</script><style>
+#fxg,#fxc,#fxl,#fxh{position:fixed;pointer-events:none}
+#fxg{inset:-40px;z-index:-2;background-image:linear-gradient(#7cff6b07 1px,transparent 1px),linear-gradient(90deg,#7cff6b07 1px,transparent 1px);background-size:24px 24px}
+#fxc{inset:0;z-index:-1;width:100%;height:100%}
+#fxl{left:0;top:0;width:520px;height:520px;margin:-260px;z-index:-1;opacity:0;background:radial-gradient(closest-side,#7cff6b17,transparent);transition:opacity .4s}
+#fxh{z-index:4;opacity:0;border:1px solid #7cff6b55;border-radius:3px;background:radial-gradient(220px at var(--x) var(--y),#7cff6b14,transparent);transition:opacity .25s}
+body{background-image:none}
+@media(prefers-reduced-motion:no-preference){.net .spr{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{translate:0 -2px}}
+@media(pointer:coarse){.racks{animation:bob 4s ease-in-out infinite alternate}.box:active{scale:.99}}}
+</style>
+<script>
+(()=>{'use strict';
+const fine=matchMedia('(hover:hover) and (pointer:fine)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const make=(tag,id)=>{const e=document.createElement(tag);e.id=id;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e};
+const grid=make('div','fxg'),cv=make('canvas','fxc'),light=make('div','fxl'),hi=make('div','fxh'),c=cv.getContext('2d');
+let W,H,dots=[],mx=0,my=0,inside=false,x=0,y=0,rx=0,ry=0,card=null,raf=0,last=0;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;dots=Array.from({length:Math.min(low?18:55,W/22|0)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,z:1+i%3,v:(Math.random()-.5)*.25}))}
+const on=()=>fine.matches&&!calm.matches&&!document.hidden;
+function drop(){if(card)card.style.transform='';card=null;hi.style.opacity=0}
+function reset(){cancelAnimationFrame(raf);raf=0;drop();c.clearRect(0,0,W,H);grid.style.transform='';light.style.opacity=0;document.querySelectorAll('[data-fx]').forEach(e=>{e.style.translate=e.style.filter=e.style.opacity=e.style.strokeWidth='';delete e.dataset.fx})}
+const set=(e,k,v)=>{e.dataset.fx=1;e.style[k]=v};
+const near=(e,r)=>{const b=e.getBoundingClientRect();return inside?Math.max(0,1-Math.hypot(mx-b.x-b.width/2,my-b.y-b.height/2)/r):0};
+function frame(t){raf=requestAnimationFrame(frame);if(low&&t-last<32)return;const k=Math.min(1,(t-last)/110);last=t;
+// eased pointer position, -1 to 1
+x+=((inside?mx/W*2-1:0)-x)*k;y+=((inside?my/H*2-1:0)-y)*k;
+grid.style.transform=`translate3d(${-x*12}px,${-y*12}px,0)`;
+light.style.transform=`translate3d(${(x+1)*W/2}px,${(y+1)*H/2}px,0)`;light.style.opacity=inside?1:0;
+c.clearRect(0,0,W,H);
+for(const d of dots){d.y=(d.y+d.v+H)%H;const px=d.x-x*d.z*9,py=d.y-y*d.z*9,dist=Math.hypot(px-mx,py-my),n=inside&&dist<140?1-dist/140:0;c.fillStyle=`rgba(124,255,107,${.1+d.z*.07+n*.5})`;c.fillRect(px|0,py|0,d.z+1,d.z+1);if(n){c.strokeStyle=`rgba(124,255,107,${n*.3})`;c.beginPath();c.moveTo(px,py);c.lineTo(mx,my);c.stroke()}}
+// hero layers: wordmark barely moves, server racks move more; text and buttons stay still
+const word=document.querySelector('.word');if(word)set(word,'translate',`${-x*4}px ${-y*3}px`);
+document.querySelectorAll('.racks g').forEach((g,i)=>{const d=i%2?14:8;set(g,'translate',`${-x*d/4}px ${-y*d/8}px`);set(g,'filter',`brightness(${1+near(g,220)*1.2})`)});
+const lines=document.querySelectorAll('.net line');document.querySelectorAll('.net button').forEach((b,i)=>{const n=near(b,200);set(b,'filter',`brightness(${1+n*.6})`);if(lines[i]){set(lines[i],'opacity',1);set(lines[i],'strokeWidth',3+n*4)}});
+tilt(k)}
+function tilt(k){const under=inside?document.elementFromPoint(mx,my):null,el=under?.closest('.box,.metrics>*,.net button+*')||null;
+if(el!==card){if(card)card.style.transform='';if(!el){card=null;hi.style.opacity=0;rx=ry=0;return}card=el}
+if(!el)return;const r=el.getBoundingClientRect(),u=(mx-r.left)/r.width-.5,v=(my-r.top)/r.height-.5;
+// no tilt for forms, tables, the network map, long panels, or while over a control
+const ctl=under.closest('a,button,input,select,label'),still=el.matches('.net')||el.querySelector('table,input,select')||r.height>420||(ctl&&ctl!==el),max=still?0:Math.min(3,900/r.width);
+rx+=(-v*max-rx)*k;ry+=(u*max-ry)*k;el.style.transform=still?'':`perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+Object.assign(hi.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',opacity:1});hi.style.setProperty('--x',mx-r.left+'px');hi.style.setProperty('--y',my-r.top+'px')}
+const start=()=>{if(!on())return reset();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;inside=true;start()},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>inside=false);
+addEventListener('blur',()=>inside=false);addEventListener('resize',()=>{size();start()});
+document.addEventListener('visibilitychange',start);fine.addEventListener('change',start);calm.addEventListener('change',start);
+size();start();
+})();
+</script>
+</body></html>
